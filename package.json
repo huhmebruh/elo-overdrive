@@ -1,0 +1,20 @@
+{
+  "name": "elo-overdrive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ELO OVERDRIVE — ranked chess with real matchmaking, Elo, unhinged effects, meme reactions and a full post-game engine report.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "chess",
+    "elo",
+    "matchmaking",
+    "game"
+  ],
+  "license": "MIT"
+}

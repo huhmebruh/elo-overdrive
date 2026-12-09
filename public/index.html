@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="ELO OVERDRIVE — ranked chess with real matchmaking, Elo ratings and a full engine report after every game.">
+  <title>ELO OVERDRIVE — Ranked Chess</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ══════════════════════════════════ AUTH ══════════════════════════════════ -->
+    <section class="screen auth-screen is-active" id="authScreen">
+      <header class="site-header auth-header">
+        <a href="#" class="brand" data-nav="auth" aria-label="ELO Overdrive home">
+          <span class="brand-mark">EO</span>
+          <span class="brand-type">ELO<span>OVERDRIVE</span></span>
+        </a>
+        <div class="header-actions">
+          <button class="icon-btn sound-btn" id="authSoundBtn" type="button" aria-label="Toggle sound" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="sound-wave" d="M16 8.4a5 5 0 0 1 0 7.2M18.8 5.7a8.8 8.8 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="sound-slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="auth-grid">
+        <div class="auth-hero">
+          <div class="kicker"><span class="kicker-dot"></span> RANKED CHESS // ONLINE</div>
+          <h1 class="hero-title">
+            RANKED<br>
+            <span class="title-stroke">CHESS</span><span class="accent-dot">.</span>
+          </h1>
+          <p class="hero-lede">
+            Create an account to play ranked games with Elo ratings and real matchmaking.
+            Play against bots or use pass and play without an account. Every game ends
+            with a full engine report.
+          </p>
+          <div class="hero-tags">
+            <span>MATCHMAKING</span>
+            <span>ELO RATINGS</span>
+            <span>ENGINE ANALYSIS</span>
+            <span>BOTS &amp; LOCAL</span>
+          </div>
+
+          <div class="meme-collage" aria-hidden="true">
+            <figure class="meme-card meme-a">
+              <img src="assets/memes/user-bird.jpg" alt="">
+            </figure>
+            <figure class="meme-card meme-b">
+              <img src="assets/memes/user-cat.png" alt="">
+            </figure>
+            <figure class="meme-card meme-c">
+              <img src="assets/memes/user-streamer.gif" alt="">
+            </figure>
+            <figure class="meme-card meme-d">
+              <img src="assets/memes/user-son.gif" alt="">
+            </figure>
+          </div>
+        </div>
+
+        <div class="auth-panel-wrap">
+          <div class="auth-panel">
+            <div class="panel-kicker"><span class="live-dot"></span> PLAYER ACCESS</div>
+            <h2 id="authHeading">LOG IN</h2>
+            <p id="authSub">Play ranked chess.</p>
+
+            <div class="auth-tabs" role="tablist">
+              <button class="auth-tab is-active" data-auth-mode="login" type="button" role="tab">LOG IN</button>
+              <button class="auth-tab" data-auth-mode="register" type="button" role="tab">CREATE ACCOUNT</button>
+            </div>
+
+            <form id="authForm" autocomplete="off" novalidate>
+              <label class="field">
+                <span>USERNAME</span>
+                <div class="input-wrap">
+                  <span class="input-prefix">@</span>
+                  <input id="authUsername" name="username" type="text" minlength="3" maxlength="18" placeholder="your username" autocomplete="username" required>
+                </div>
+              </label>
+              <label class="field">
+                <span>PASSWORD</span>
+                <div class="input-wrap">
+                  <span class="input-prefix">***</span>
+                  <input id="authPassword" name="password" type="password" minlength="6" maxlength="72" placeholder="at least 6 characters" autocomplete="current-password" required>
+                </div>
+              </label>
+              <div class="auth-error" id="authError" role="alert"></div>
+              <button class="btn btn-primary btn-wide" id="authSubmit" type="submit">
+                <span>LOG IN</span><span class="btn-arrow">→</span>
+              </button>
+            </form>
+
+            <div class="divider"><span>OR</span></div>
+            <button class="btn btn-ghost btn-wide" id="guestBtn" type="button">
+              <span>CONTINUE AS GUEST</span><span class="btn-arrow">↗</span>
+            </button>
+            <p class="fineprint">Demo accounts. Do not reuse a real password. Guest mode can play bots and pass and play; ranked matchmaking requires an account.</p>
+          </div>
+          <div class="auth-side-note">
+            <span class="side-note-mark">◆</span>
+            <p>Every game includes a full engine report with accuracy, evaluation and move-by-move review.</p>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ══════════════════════════════════ LOBBY ══════════════════════════════════ -->
+    <section class="screen lobby-screen" id="lobbyScreen">
+      <header class="site-header app-header">
+        <a href="#" class="brand brand-small" data-nav="lobby" aria-label="ELO Overdrive lobby">
+          <span class="brand-mark">EO</span>
+          <span class="brand-type">ELO<span>OVERDRIVE</span></span>
+        </a>
+        <nav class="main-nav">
+          <button class="nav-link is-active" data-scroll="playPanel" type="button">PLAY</button>
+          <button class="nav-link" data-scroll="leaderboardPanel" type="button">RANKING</button>
+          <button class="nav-link" data-scroll="howPanel" type="button">HOW IT WORKS</button>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn sound-btn" id="lobbySoundBtn" type="button" aria-label="Toggle sound" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="sound-wave" d="M16 8.4a5 5 0 0 1 0 7.2M18.8 5.7a8.8 8.8 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="sound-slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+          <div class="user-chip" id="userChip" title="Your account">
+            <div class="avatar avatar-sm" id="navAvatar">♟</div>
+            <div class="user-chip-copy">
+              <strong id="navUsername">GUEST</strong>
+              <span id="navTier">UNRANKED</span>
+            </div>
+          </div>
+          <button class="btn btn-mini btn-ghost" id="logoutBtn" type="button">EXIT</button>
+        </div>
+      </header>
+
+      <main class="lobby-layout">
+        <div class="lobby-main">
+          <section class="lobby-hero panel-lite">
+            <div class="hero-topline">
+              <span class="kicker-dot"></span> SIGNED IN AS <span id="lobbyName">PLAYER</span>
+              <span class="spacer"></span>
+              <span class="status-inline" id="lobbyStatus">ONLINE</span>
+            </div>
+            <div class="lobby-heading-row">
+              <div class="lobby-heading">
+                <h1>CHOOSE A<br><span class="title-stroke">MODE</span><span class="accent-dot">.</span></h1>
+                <p class="lobby-lede">Select a time control and start a ranked game, challenge a bot, or play locally with a friend.</p>
+              </div>
+              <div class="lobby-stat-grid">
+                <div class="stat-card stat-rating">
+                  <span>YOUR ELO</span>
+                  <strong id="lobbyRating">1000</strong>
+                  <small id="lobbyDelta">NO RATING</small>
+                </div>
+                <div class="stat-card">
+                  <span>PEAK</span>
+                  <strong id="lobbyPeak">1000</strong>
+                  <small>PERSONAL BEST</small>
+                </div>
+                <div class="stat-card">
+                  <span>RECORD</span>
+                  <strong id="lobbyRecord">0–0–0</strong>
+                  <small>W–L–D</small>
+                </div>
+                <div class="stat-card">
+                  <span>WORLD RANK</span>
+                  <strong id="lobbyRank">—</strong>
+                  <small>OF ALL ACCOUNTS</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="play-panel" id="playPanel">
+              <div class="section-head">
+                <h2>PLAY</h2>
+                <span id="queueLive">RANKED QUEUE: 0 ONLINE</span>
+              </div>
+              <div class="time-row">
+                <span class="time-label">TIME CONTROL</span>
+                <div class="time-pills" id="timePills" role="group" aria-label="Time control">
+                  <button class="time-pill" data-tc="1+0" type="button"><b>1+0</b><small>BULLET</small></button>
+                  <button class="time-pill is-active" data-tc="3+2" type="button"><b>3+2</b><small>BLITZ</small></button>
+                  <button class="time-pill" data-tc="5+3" type="button"><b>5+3</b><small>BLITZ</small></button>
+                  <button class="time-pill" data-tc="10+0" type="button"><b>10+0</b><small>RAPID</small></button>
+                </div>
+              </div>
+              <div class="play-cards">
+                <button class="play-card play-ranked" id="playRanked" type="button">
+                  <span class="play-card-glow"></span>
+                  <span class="play-card-kicker">RANKED // ACCOUNT REQUIRED</span>
+                  <span class="play-card-title">RANKED MATCH</span>
+                  <span class="play-card-desc">Find an opponent near your Elo. Results update your rating and match history.</span>
+                  <span class="play-card-cta">FIND MATCH <b>→</b></span>
+                  <span class="play-card-badge">LIVE</span>
+                </button>
+                <button class="play-card play-bot" id="playBot" type="button">
+                  <span class="play-card-glow"></span>
+                  <span class="play-card-kicker">UNRANKED PRACTICE</span>
+                  <span class="play-card-title">BOT ARENA</span>
+                  <span class="play-card-desc">Play one of five computer opponents. No rating changes.</span>
+                  <span class="play-card-cta">PICK A BOT <b>→</b></span>
+                </button>
+                <button class="play-card play-local" id="playLocal" type="button">
+                  <span class="play-card-glow"></span>
+                  <span class="play-card-kicker">UNRANKED // LOCAL</span>
+                  <span class="play-card-title">PASS &amp; PLAY</span>
+                  <span class="play-card-desc">Two players on one board. The report evaluates both sides.</span>
+                  <span class="play-card-cta">START LOCAL <b>→</b></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="how-panel panel-lite" id="howPanel">
+            <div class="section-head">
+              <h2>HOW IT WORKS</h2>
+              <span>THREE STEPS</span>
+            </div>
+            <div class="how-grid">
+              <article class="how-card">
+                <span class="how-num">01</span>
+                <h3>QUEUE UP</h3>
+                <p>Ranked matchmaking searches for a player within your rating range.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-num">02</span>
+                <h3>PLAY THE GAME</h3>
+                <p>Moves are validated on the server. Clocks, draws and resignations are handled automatically.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-num">03</span>
+                <h3>REVIEW THE GAME</h3>
+                <p>After the game you get accuracy, ACPL, mistake counts, an evaluation graph and a move-by-move review.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="lobby-aside">
+          <section class="panel leaderboard-panel" id="leaderboardPanel">
+            <div class="section-head">
+              <h2>LEADERBOARD</h2>
+              <span id="leaderboardCount">TOP 10</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList">
+              <div class="empty-state"><span>◆</span><p>No ranked players yet.</p></div>
+            </div>
+            <button class="panel-link" id="refreshLeaderboard" type="button">REFRESH RANKINGS ↻</button>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="section-head">
+              <h2>RECENT GAMES</h2>
+              <span>RECENT</span>
+            </div>
+            <div class="history-list" id="historyList">
+              <div class="empty-state"><span>◆</span><p>No games played yet.</p></div>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <span>ELO OVERDRIVE</span>
+        <span>Chess pieces: Cburnett · CC BY-SA 3.0</span>
+      </footer>
+    </section>
+
+    <!-- ══════════════════════════════════ GAME ══════════════════════════════════ -->
+    <section class="screen game-screen" id="gameScreen">
+      <header class="game-topbar">
+        <button class="btn btn-mini btn-ghost" id="gameBackBtn" type="button">← LOBBY</button>
+        <div class="game-brand">
+          <span class="brand-mark brand-mark-tiny">EO</span>
+          <span>ELO OVERDRIVE</span>
+        </div>
+        <div class="game-meta">
+          <span class="meta-pill meta-live" id="gameMode">RANKED</span>
+          <span class="meta-pill" id="gameTc">3+2</span>
+          <button class="icon-btn icon-btn-small" id="flipBtn" type="button" title="Flip board" aria-label="Flip board">⇅</button>
+          <button class="icon-btn icon-btn-small" id="boardStyleBtn" type="button" title="Board & pieces" aria-label="Board & pieces">◧</button>
+          <button class="icon-btn icon-btn-small" id="planBtn" type="button" title="Plan mode: draw arrows" aria-label="Plan mode: draw arrows">✎</button>
+          <button class="icon-btn icon-btn-small sound-btn" id="gameSoundBtn" type="button" title="Toggle sound" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="sound-wave" d="M16 8.4a5 5 0 0 1 0 7.2M18.8 5.7a8.8 8.8 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="sound-slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <aside class="game-left">
+          <div class="player-card opponent" id="oppCard">
+            <div class="avatar" id="oppAvatar">♚</div>
+            <div class="player-copy">
+              <span class="player-role">OPPONENT</span>
+              <strong id="oppName">WAITING...</strong>
+              <span class="player-sub"><b id="oppRating">1000</b> ELO <i id="oppBadge">—</i></span>
+            </div>
+            <div class="clock" id="oppClock">5:00</div>
+            <div class="captured-row" id="oppCaptured"></div>
+          </div>
+
+          <div class="eval-module">
+            <div class="eval-head"><span>EVAL</span><strong id="evalValue">+0.0</strong></div>
+            <div class="eval-bar"><span id="evalFill"></span><i class="eval-mid"></i></div>
+            <div class="eval-verdict" id="evalVerdict">DEAD EVEN</div>
+          </div>
+
+          <div class="player-card you" id="youCard">
+            <div class="avatar" id="youAvatar">♟</div>
+            <div class="player-copy">
+              <span class="player-role">YOU</span>
+              <strong id="youName">PLAYER</strong>
+              <span class="player-sub"><b id="youRating">1000</b> ELO <i id="youBadge">—</i></span>
+            </div>
+            <div class="clock" id="youClock">5:00</div>
+            <div class="captured-row" id="youCaptured"></div>
+          </div>
+
+          <div class="game-actions">
+            <button class="btn btn-mini btn-ghost" id="drawBtn" type="button">½ DRAW</button>
+            <button class="btn btn-mini btn-danger" id="resignBtn" type="button">RESIGN</button>
+          </div>
+
+          <div class="feed-panel">
+            <div class="feed-head"><span>EVENTS</span><i class="live-dot"></i></div>
+            <div class="feed-list" id="gameFeed">
+              <div class="feed-line"><span class="feed-time">00:00</span><p>No events yet.</p></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="board-stage">
+          <div class="board-shell">
+            <div class="board-frame">
+              <div class="board" id="board" role="group" aria-label="Chess board"></div>
+              <div class="board-overlay" id="boardOverlay" aria-hidden="true">
+                <div class="board-vignette"></div>
+                <div class="board-flash" id="boardFlash"></div>
+                <div class="check-label" id="checkLabel">CHECK</div>
+              </div>
+              <div class="board-thinking" id="boardThinking" hidden>
+                <span class="thinking-eq"><i></i><i></i><i></i><i></i></span>
+                <span id="thinkingText">ENGINE IS THINKING</span>
+              </div>
+            </div>
+          </div>
+          <div class="board-underbar">
+            <span class="turn-label" id="turnLabel">YOUR MOVE</span>
+            <span class="status-pill" id="gameStatus">LIVE</span>
+            <span class="connection-pill" id="connectionStatus"><i></i> SYNCED</span>
+          </div>
+          <div class="plan-chip" id="planChip">
+            <span class="plan-chip-label">PLAN</span>
+            <span class="plan-chip-count">0</span>
+            <button class="plan-chip-clear" id="planClearBtn" type="button" title="Clear plan">×</button>
+          </div>
+        </section>
+
+        <aside class="game-right">
+          <div class="panel intel-panel">
+            <div class="section-head">
+              <h2>MATCH INTEL</h2>
+              <span id="moveCount">0 MOVES</span>
+            </div>
+            <div class="intel-grid">
+              <div class="intel-cell"><span>ACCURACY</span><strong id="liveAccuracy">—</strong></div>
+              <div class="intel-cell"><span>OPENING</span><strong id="liveOpening" class="intel-small">UNKNOWN</strong></div>
+              <div class="intel-cell"><span>BLUNDERS</span><strong id="liveBlunders" class="danger">0</strong></div>
+              <div class="intel-cell"><span>BRILLIANTS</span><strong id="liveBrilliants" class="brilliant">0</strong></div>
+            </div>
+            <div class="intel-note" id="liveNote">No moves analyzed yet.</div>
+          </div>
+
+          <div class="panel moves-panel">
+            <div class="section-head">
+              <h2>MOVE LOG</h2>
+              <span id="moveLogCount">0</span>
+            </div>
+            <div class="move-log" id="moveLog">
+              <div class="empty-state"><span>◆</span><p>No moves yet.</p></div>
+            </div>
+          </div>
+
+          <div class="draw-offer" id="drawOfferBanner" hidden>
+            <div>
+              <span class="draw-kicker">DRAW OFFER</span>
+              <p>Your opponent wants to split the point.</p>
+            </div>
+            <div class="draw-actions">
+              <button class="btn btn-mini btn-primary" id="acceptDrawBtn" type="button">ACCEPT</button>
+              <button class="btn btn-mini btn-ghost" id="declineDrawBtn" type="button">DECLINE</button>
+            </div>
+          </div>
+
+          <div class="game-tip" id="gameTip">
+            <span>◆</span>
+            <p>Click a piece, then click a highlighted square. Dragging also works.</p>
+          </div>
+        </aside>
+      </main>
+
+      <div class="game-bottombar">
+        <span><b>LIVE</b> ANALYSIS</span>
+        <span id="gameSpectatorLine">RANKED GAME</span>
+        <span class="bottombar-right">ESC = LOBBY</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════ SEARCH OVERLAY ══════════════════════════════════ -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-card">
+      <div class="search-radar" aria-hidden="true">
+        <span class="radar-ring r1"></span>
+        <span class="radar-ring r2"></span>
+        <span class="radar-ring r3"></span>
+        <span class="radar-sweep"></span>
+        <span class="radar-piece">♞</span>
+        <span class="radar-blip b1"></span>
+        <span class="radar-blip b2"></span>
+        <span class="radar-blip b3"></span>
+      </div>
+      <div class="kicker"><span class="kicker-dot"></span> RANKED MATCHMAKING</div>
+      <h2>FINDING<br><span class="title-stroke">OPPONENT</span><span class="accent-dot">.</span></h2>
+      <div class="search-stats">
+        <span><b id="searchTc">3+2</b> TIME</span>
+        <span><b id="searchElo">1000</b> YOUR ELO</span>
+        <span><b id="searchTime">00:00</b> WAITING</span>
+      </div>
+      <div class="search-status" id="searchStatus">SEARCHING...</div>
+      <div class="search-progress"><span id="searchProgressFill"></span></div>
+      <button class="btn btn-ghost" id="cancelSearchBtn" type="button">CANCEL SEARCH</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ POSTGAME ══════════════════════════════════ -->
+  <div class="postgame-overlay" id="postgameOverlay" aria-hidden="true">
+    <div class="postgame-shell">
+      <button class="close-x" id="closeReportBtn" type="button" aria-label="Close report">×</button>
+      <header class="postgame-head">
+        <div class="result-kicker" id="resultKicker">GAME OVER</div>
+        <h1 class="result-title" id="resultTitle">RESULT</h1>
+        <p class="result-sub" id="resultSub">Game over.</p>
+        <div class="result-rating" id="ratingDelta">UNRANKED</div>
+      </header>
+
+      <div class="analysis-progress" id="analysisProgress">
+        <div class="progress-head"><span>ANALYZING GAME</span><span id="analysisPct">0%</span></div>
+        <div class="progress-bar"><span id="analysisFill"></span></div>
+        <p id="analysisQuip">Analyzing moves...</p>
+      </div>
+
+      <div class="report-content" id="reportContent" hidden></div>
+
+      <div class="review-panel" id="reviewPanel">
+        <div class="review-head-row">
+          <span class="review-title">MOVE BY MOVE</span>
+          <span class="review-index" id="reviewMoveIndex">0 / 0</span>
+        </div>
+        <div class="review-board-frame">
+          <div class="board board-small" id="reviewBoard" role="group" aria-label="Review chess board"></div>
+        </div>
+        <div class="review-status-row">
+          <span class="review-player" id="reviewPlayer">START</span>
+          <span class="review-status" id="reviewStatus"></span>
+        </div>
+        <div class="review-controls">
+          <button class="btn btn-mini btn-ghost" id="reviewFirstBtn" type="button" title="To start">⏮</button>
+          <button class="btn btn-mini btn-ghost" id="reviewPrevBtn" type="button" title="Previous move">◀</button>
+          <button class="btn btn-mini btn-primary" id="reviewPlayBtn" type="button" title="Play through moves">▶</button>
+          <button class="btn btn-mini btn-ghost" id="reviewNextBtn" type="button" title="Next move">▶</button>
+          <button class="btn btn-mini btn-ghost" id="reviewLastBtn" type="button" title="To the end">⏭</button>
+        </div>
+        <p class="review-hint">Right-drag on the board to draw plan arrows.</p>
+      </div>
+
+      <div class="postgame-actions">
+        <button class="btn btn-primary" id="rematchBtn" type="button">REMATCH <span>→</span></button>
+        <button class="btn btn-ghost" id="reportLobbyBtn" type="button">BACK TO LOBBY</button>
+        <button class="btn btn-ghost" id="copyPgnBtn" type="button">COPY PGN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ MODALS ══════════════════════════════════ -->
+  <div class="modal-layer" id="modalLayer" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- ══════════════════════════════════ MEME POPUP ══════════════════════════════════ -->
+  <div class="meme-pop" id="memePop" aria-live="polite">
+    <button class="meme-pop-close" id="memePopClose" type="button" aria-label="Close meme">×</button>
+    <div class="meme-pop-media">
+      <img id="memePopImg" alt="Reaction meme">
+      <div class="meme-pop-stamp" id="memePopStamp">BLUNDER</div>
+    </div>
+    <div class="meme-pop-body">
+      <span class="meme-pop-tag" id="memePopTag">GAME EVENT</span>
+      <h3 id="memePopTitle">EVENT.</h3>
+      <p id="memePopText">The engine has logged this event.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ FX ══════════════════════════════════ -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true">
+    <canvas id="fxCanvas"></canvas>
+    <div class="fx-flash" id="fxFlash"></div>
+    <div class="fx-speedlines" id="fxSpeedlines"></div>
+    <div class="fx-bigtext" id="fxBigText"></div>
+    <div class="fx-cinema" id="fxCinema"><i></i><i></i></div>
+    <div class="fx-glitch" id="fxGlitch"></div>
+  </div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/memes.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
